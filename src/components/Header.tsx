@@ -46,6 +46,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
         solid ? "bg-cream/95 text-anthracite shadow-[0_1px_0_rgba(36,36,36,0.08),0_12px_30px_-20px_rgba(0,0,0,0.25)] backdrop-blur-md" : "bg-transparent text-white"
@@ -155,7 +156,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+    </header>
+
+      {/* Menu mobile : rendu hors du <header>, dont le flou (backdrop-filter) piégerait un élément fixed */}
       <div
         id="menu-mobile"
         ref={panel}
@@ -214,6 +217,6 @@ export function Header() {
           </Link>
         </div>
       </div>
-    </header>
+    </>
   );
 }
